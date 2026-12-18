@@ -23,6 +23,11 @@ const inDir = env.MAKEFUN_INPUT_DIR || '/input';
 const name = fs.readdirSync(inDir)[0];
 const buf = fs.readFileSync(inDir + '/' + name);
 const n = buf.length;
+const outPath = (env.MAKEFUN_OUTPUT_DIR || '/output') + '/' + name.slice(0, -2) + 'out';
+if (n === 0) { // empty input: skip allocating the counting tables
+  fs.writeFileSync(outPath, '');
+  process.exit(0);
+}
 
 // Two-letter chunks for decoding packed words back to strings.
 const T2 = [];
@@ -183,4 +188,4 @@ if (lhash !== null) {
 
 let out = '';
 for (let j = 0; j < tc.length; j++) out += tw[j] + ' ' + tc[j] + '\n';
-fs.writeFileSync((env.MAKEFUN_OUTPUT_DIR || '/output') + '/' + name.slice(0, -2) + 'out', out);
+fs.writeFileSync(outPath, out);
